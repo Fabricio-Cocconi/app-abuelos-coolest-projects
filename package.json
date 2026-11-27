@@ -1,0 +1,17 @@
+{
+  "name": "app-abuelos-coolest-projects-ar",
+  "version": "1.0.0",
+  "description": "Landing Coolest Projects Argentina + Generador de PWAs accesibles para abuelos",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local src/server.js",
+    "dev": "node --env-file-if-exists=.env.local --watch src/server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "App Abuelos Coolest Projects",
+        "supportEmail": "fabriciococconi@gmail.com"
+      }
+    }
+  }
+}

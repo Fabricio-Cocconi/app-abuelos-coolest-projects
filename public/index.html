@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Abuelos · Coolest Projects Argentina 2026</title>
+  <meta name="description" content="Proyecto de Coolest Projects Argentina: PWAs accesibles para abuelos con llamadas rápidas, emergencias y carnet de obra social. Creá tu propia app privada." />
+  <link rel="icon" href="/assets/coderdojo-cba-icon.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cp: {
+              bg: '#F1F2F3',
+              navy: '#1F263C',
+              navyDark: '#171E31',
+              navyDeep: '#111728',
+              teal: '#08A4A2',
+              tealDark: '#087C7B',
+              tealLight: '#3CC4C2',
+              petrol: '#124B59',
+              gold: '#F6BD00',
+              goldLight: '#FFD24A',
+              coral: '#ED6A5A',
+              orange: '#F28D35',
+              berry: '#C74463',
+              muted: '#464E68',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+    .font-headline {
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(8, 164, 162, 0.28), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(246, 189, 0, 0.16), transparent 38%),
+        linear-gradient(135deg, #111728 0%, #1F263C 52%, #124B59 100%);
+    }
+    .phone-frame {
+      border: 8px solid #1F263C;
+      border-radius: 2rem;
+      box-shadow: 0 20px 45px rgba(17, 23, 40, 0.22);
+      overflow: hidden;
+      background: #111728;
+    }
+    .dark .phone-frame {
+      border-color: #363F59;
+    }
+    .cp-input {
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      border-radius: 0.85rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #1F263C;
+      font-weight: 600;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .cp-input:focus {
+      border-color: #08A4A2;
+      box-shadow: 0 0 0 3px rgba(8, 164, 162, 0.2);
+    }
+    .dark .cp-input {
+      background: #171E31;
+      border-color: #363F59;
+      color: #F1F2F3;
+    }
+  </style>
+</head>
+<body class="bg-cp-bg text-cp-navy dark:bg-cp-navy dark:text-cp-bg antialiased selection:bg-cp-teal/30">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-cp-bg/90 dark:bg-cp-navy/90 border-b border-slate-200/80 dark:border-slate-700/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="/assets/coolest-projects-ar-logo.svg" alt="Coolest Projects Argentina" class="h-11 w-auto" />
+        <div class="hidden sm:block leading-tight">
+          <span class="block text-xs font-black uppercase tracking-widest text-cp-teal">Proyecto Abuelos</span>
+          <span class="block text-xs font-bold text-cp-muted dark:text-slate-300">CoderDojo Argentina</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-extrabold uppercase tracking-wider">
+        <a href="#proyectos" class="hover:text-cp-teal transition">Apps de los Chicos</a>
+        <a href="#como-funciona" class="hover:text-cp-teal transition">Cómo Funciona</a>
+        <a href="#generador" class="hover:text-cp-teal transition">Crear mi App</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" title="Cambiar tema" class="w-10 h-10 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center text-lg hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition">
+          🌙
+        </button>
+        <a href="#generador" id="navAuthBtn" class="px-4 py-2 rounded-full bg-cp-teal hover:bg-cp-tealLight text-cp-navy font-black text-xs sm:text-sm uppercase tracking-wider shadow transition">
+          Ingresar / Crear App
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero-bg text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cp-gold text-cp-navy font-black text-xs sm:text-sm uppercase tracking-widest shadow-lg">
+          <span>&gt;</span>
+          <span>COOLEST PROJECTS ARGENTINA 2026</span>
+        </div>
+
+        <h1 class="font-headline text-4xl sm:text-6xl lg:text-[4rem] text-white">
+          APPS QUE CUIDAN A NUESTROS <span class="text-cp-gold">ABUELOS</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed max-w-2xl">
+          Creamos una <strong class="text-white">PWA accesible con botones grandes</strong> para que los adultos mayores tengan siempre a mano los contactos de sus hijos, hermanos y familiares, botones de emergencias y clínica, y su <strong class="text-cp-gold">Carnet de Obra Social</strong> con tipo de sangre, alergias y medicación.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#generador" class="px-7 py-4 rounded-full bg-cp-teal hover:bg-cp-tealLight text-cp-navy font-black text-sm sm:text-base uppercase tracking-widest shadow-xl transition transform hover:-translate-y-0.5">
+            Crear mi App Privada →
+          </a>
+          <a href="#proyectos" class="px-7 py-4 rounded-full bg-white/10 hover:bg-cp-gold hover:text-cp-navy border-2 border-cp-gold/60 text-white font-black text-sm sm:text-base uppercase tracking-widest backdrop-blur-sm transition">
+            Ver Proyectos de los Chicos
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg text-left border-t border-white/15">
+          <div>
+            <span class="block text-2xl font-black text-cp-gold">1 Toque</span>
+            <span class="text-xs font-semibold text-slate-300">Llamadas con fotos</span>
+          </div>
+          <div>
+            <span class="block text-2xl font-black text-cp-tealLight">Carnet</span>
+            <span class="text-xs font-semibold text-slate-300">Obra social y salud</span>
+          </div>
+          <div>
+            <span class="block text-2xl font-black text-cp-coral">100% Privada</span>
+            <span class="text-xs font-semibold text-slate-300">Solo con tu enlace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-md w-full text-center space-y-5">
+          <img src="/assets/coolest-projects-ar-logo.svg" alt="Coolest Projects Argentina 2026" class="w-64 sm:w-72 mx-auto drop-shadow-xl" />
+          <div class="flex items-center justify-center gap-3 pt-2 border-t border-white/15">
+            <img src="/assets/coderdojo-cba-icon.webp" alt="CoderDojo Córdoba" class="w-10 h-10 rounded-full border-2 border-cp-gold" />
+            <div class="text-left">
+              <p class="text-xs font-black uppercase tracking-wider text-cp-gold">Hecho para la comunidad</p>
+              <p class="text-sm font-semibold text-slate-200">Cada familia puede crear la suya gratis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STUDENT REPOS & SCREENSHOTS SHOWCASE -->
+  <section id="proyectos" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <span class="inline-block px-4 py-1 rounded-full bg-cp-teal/15 text-cp-tealDark dark:text-cp-tealLight font-black text-xs uppercase tracking-widest">
+        Proyectos Originales en GitHub
+      </span>
+      <h2 class="font-headline text-3xl sm:text-5xl text-cp-navy dark:text-white">
+        CONOCÉ LAS APPS CREADAS POR LOS CHICOS
+      </h2>
+      <p class="text-base sm:text-lg text-cp-muted dark:text-slate-300 font-medium">
+        Estas dos aplicaciones reales fueron pensadas para sus propios abuelos y sirven de inspiración para que cualquier persona arme la suya. Tocá cualquier captura para ampliarla.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+
+      <!-- CARD 1: ABUELA LUISA -->
+      <article class="bg-white dark:bg-cp-navyDark rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-[#b8d4f8] to-[#d4b8f8] px-6 py-5 text-[#2d3a6a] flex items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-white/60 text-xs font-black uppercase tracking-wider mb-1">
+              Repositorio 1 · Estilo Pastel
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black">App de Abuela Luisa</h3>
+            <p class="text-sm font-bold opacity-80">por morenA-ship-it</p>
+          </div>
+          <span class="text-4xl">👵</span>
+        </div>
+
+        <div class="p-6 space-y-6 flex-1 flex flex-col">
+          <p class="text-sm sm:text-base text-cp-muted dark:text-slate-300 font-medium leading-relaxed">
+            Diseño cálido en tonos celeste y lavanda con <strong>reloj gigante en tiempo real</strong>, modo oscuro, llamadas directas con foto para hijos y hermanos, botón rojo de emergencias (107) con efecto de pulso, Clínica Romagosa, médica de cabecera y Carnet de Salud PAMI.
+          </p>
+
+          <!-- Real Screenshots -->
+          <div class="grid grid-cols-2 gap-4">
+            <figure class="space-y-2">
+              <button type="button" class="screenshot-zoom block w-full text-left group" data-src="/screenshots/luisa-1.png" data-caption="App de Luisa — Reloj grande y llamadas rápidas a Mi Familia">
+                <div class="phone-frame aspect-[9/19] relative">
+                  <img src="/screenshots/luisa-1.png" alt="Captura App Abuela Luisa - Familia" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300" />
+                </div>
+              </button>
+              <figcaption class="text-xs font-bold text-center text-cp-muted dark:text-slate-400">
+                1. Reloj gigante y Mi Familia
+              </figcaption>
+            </figure>
+
+            <figure class="space-y-2">
+              <button type="button" class="screenshot-zoom block w-full text-left group" data-src="/screenshots/luisa-2.png" data-caption="App de Luisa — Salud, Emergencias 107 y Carnet de Salud">
+                <div class="phone-frame aspect-[9/19] relative">
+                  <img src="/screenshots/luisa-2.png" alt="Captura App Abuela Luisa - Emergencias y Carnet" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300" />
+                </div>
+              </button>
+              <figcaption class="text-xs font-bold text-center text-cp-muted dark:text-slate-400">
+                2. Emergencias y Carnet
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-200 text-xs font-extrabold">🕒 Reloj gigante</span>
+            <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 text-xs font-extrabold">🚑 Emergencias 107</span>
+            <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200 text-xs font-extrabold">🌙 Modo oscuro</span>
+            <span class="px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-200 text-xs font-extrabold">🪪 Carnet de Salud</span>
+          </div>
+
+          <div class="pt-2 mt-auto grid sm:grid-cols-2 gap-3">
+            <a href="https://github.com/morenA-ship-it/Abuela_Luisa" target="_blank" rel="noopener noreferrer"
+               class="py-3 px-4 rounded-2xl bg-cp-navy dark:bg-slate-800 hover:bg-cp-petrol text-white font-black text-sm text-center flex items-center justify-center gap-2 transition">
+              <span>💻</span>
+              <span>Ver Repo en GitHub</span>
+            </a>
+            <a href="https://morena-ship-it.github.io/Abuela_Luisa/" target="_blank" rel="noopener noreferrer"
+               class="py-3 px-4 rounded-2xl bg-cp-teal hover:bg-cp-tealLight text-cp-navy font-black text-sm text-center flex items-center justify-center gap-2 transition">
+              <span>📱</span>
+              <span>Abrir Demo PWA</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: APP EDA -->
+      <article class="bg-white dark:bg-cp-navyDark rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
+        <div class="bg-gradient-to-r from-[#0f766e] to-[#0d9488] px-6 py-5 text-white flex items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-black/25 text-teal-100 text-xs font-black uppercase tracking-wider mb-1">
+              Repositorio 2 · Alto Contraste Turquesa
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black">App Eda (APP ABUELOS)</h3>
+            <p class="text-sm font-bold text-teal-100">por cocconiantonella13-dotcom</p>
+          </div>
+          <span class="text-4xl">👴👵</span>
+        </div>
+
+        <div class="p-6 space-y-6 flex-1 flex flex-col">
+          <p class="text-sm sm:text-base text-cp-muted dark:text-slate-300 font-medium leading-relaxed">
+            Pensada para <strong>máxima legibilidad y botones extra grandes</strong>: fotos grandes de los hijos (Gustavo, Daniel, Juanpi) y hermana Luisa con botón verde de llamada, acceso urgente a Vital, Hospital Italiano y Dra. Saavedra, y un Carnet completo con alergias y medicación.
+          </p>
+
+          <!-- Real Screenshots -->
+          <div class="grid grid-cols-2 gap-4">
+            <figure class="space-y-2">
+              <button type="button" class="screenshot-zoom block w-full text-left group" data-src="/screenshots/eda-1.png" data-caption="App Eda — Botones extra grandes con fotos familiares">
+                <div class="phone-frame aspect-[9/19] relative">
+                  <img src="/screenshots/eda-1.png" alt="Captura App Eda - Familia" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300" />
+                </div>
+              </button>
+              <figcaption class="text-xs font-bold text-center text-cp-muted dark:text-slate-400">
+                1. Botones grandes con fotos
+              </figcaption>
+            </figure>
+
+            <figure class="space-y-2">
+              <button type="button" class="screenshot-zoom block w-full text-left group" data-src="/screenshots/eda-2.png" data-caption="App Eda — Emergencias Vital, Hospital y Carnet con medicación">
+                <div class="phone-frame aspect-[9/19] relative">
+                  <img src="/screenshots/eda-2.png" alt="Captura App Eda - Emergencias y Carnet" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition duration-300" />
+                </div>
+              </button>
+              <figcaption class="text-xs font-bold text-center text-cp-muted dark:text-slate-400">
+                2. Emergencias y Carnet médico
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-200 text-xs font-extrabold">🔎 Alta legibilidad</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-extrabold">📸 Fotos grandes</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-xs font-extrabold">⚠️ Alergias y medicación</span>
+            <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 text-xs font-extrabold">📲 Instalable offline</span>
+          </div>
+
+          <div class="pt-2 mt-auto grid sm:grid-cols-2 gap-3">
+            <a href="https://github.com/cocconiantonella13-dotcom/App_Eda" target="_blank" rel="noopener noreferrer"
+               class="py-3 px-4 rounded-2xl bg-cp-navy dark:bg-slate-800 hover:bg-cp-petrol text-white font-black text-sm text-center flex items-center justify-center gap-2 transition">
+              <span>💻</span>
+              <span>Ver Repo en GitHub</span>
+            </a>
+            <a href="https://cocconiantonella13-dotcom.github.io/App_Eda/" target="_blank" rel="noopener noreferrer"
+               class="py-3 px-4 rounded-2xl bg-cp-teal hover:bg-cp-tealLight text-cp-navy font-black text-sm text-center flex items-center justify-center gap-2 transition">
+              <span>📱</span>
+              <span>Abrir Demo PWA</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS + PRIVACY BAND -->
+  <section id="como-funciona" class="bg-cp-petrol text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="inline-block px-4 py-1 rounded-full bg-cp-gold text-cp-navy font-black text-xs uppercase tracking-widest">
+          Fácil y Compartible
+        </span>
+        <h2 class="font-headline text-3xl sm:text-4xl">
+          ARMÁ TU PROPIA APP EN 3 PASOS
+        </h2>
+        <p class="text-slate-200 font-medium">
+          Cada app recibe un <strong>enlace limpio y directo</strong> en la web para abrirla e instalarla en cualquier celular, mientras solo vos podés editarla desde tu cuenta.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-cp-navy/70 border border-white/15 rounded-3xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-cp-gold text-cp-navy font-black text-2xl flex items-center justify-center">1</div>
+          <h3 class="text-xl font-black">Iniciá sesión gratis</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            Creá tu cuenta para administrar todas tus apps (para tu abuela, abuelo o tíos) y actualizarlas cuando cambie algún teléfono o medicamento.
+          </p>
+        </div>
+
+        <div class="bg-cp-navy/70 border border-white/15 rounded-3xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-cp-teal text-cp-navy font-black text-2xl flex items-center justify-center">2</div>
+          <h3 class="text-xl font-black">Cargá contactos y carnet</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            Agregá hijos, hermanos, fotos, emergencias, clínica, obra social, número de carnet, tipo de sangre, alergias y medicamentos.
+          </p>
+        </div>
+
+        <div class="bg-cp-navy/70 border border-white/15 rounded-3xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-cp-coral text-white font-black text-2xl flex items-center justify-center">3</div>
+          <h3 class="text-xl font-black">Enlace común + QR PWA</h3>
+          <p class="text-sm text-slate-200 leading-relaxed">
+            Elegí tu dirección web (por ejemplo <code class="text-cp-gold font-bold">/app-abuela-rosa</code>) para que cualquiera la pueda abrir e instalar en Android o iPhone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECTED PRIVATE APP GENERATOR -->
+  <section id="generador" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+      <span class="inline-block px-4 py-1 rounded-full bg-cp-gold text-cp-navy font-black text-xs uppercase tracking-widest">
+        Generador Conectado
+      </span>
+      <h2 class="font-headline text-3xl sm:text-5xl text-cp-navy dark:text-white">
+        CREÁ LA APP PARA TU ABUELO O ABUELA
+      </h2>
+      <p class="text-base sm:text-lg text-cp-muted dark:text-slate-300 font-medium">
+        Logueate para crear tu app, elegir su enlace web limpio (ej: <code class="font-bold text-cp-tealDark dark:text-cp-tealLight">/app-abuela-rosa</code>) e instalarla como PWA en el celular.
+      </p>
+    </div>
+
+    <!-- AUTH PANEL (WHEN LOGGED OUT) -->
+    <div id="authSection" class="max-w-md mx-auto bg-white dark:bg-cp-navyDark rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8 space-y-6">
+      <div id="googleAuthBlock" class="hidden space-y-4">
+        <button type="button" id="btnGoogleLogin" class="w-full py-3.5 px-6 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 hover:border-cp-teal text-cp-navy dark:text-white font-black text-sm sm:text-base shadow-md flex items-center justify-center gap-3 transition">
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.49 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.04v3.14C3.05 21.14 7.21 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.03 14.02A7.2 7.2 0 0 1 4.65 12c0-.7.13-1.39.38-2.02V6.84H1.04A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.04 5.16l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.85c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.86 1.04 6.84l3.99 3.14c.98-2.94 3.73-5.13 6.97-5.13Z"/>
+          </svg>
+          <span>Continuar con Google</span>
+        </button>
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+          <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-cp-muted dark:text-slate-400">o ingresá con correo y contraseña</span>
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+        </div>
+      </div>
+
+      <div class="flex rounded-2xl bg-slate-100 dark:bg-cp-navy p-1.5">
+        <button type="button" id="tabLogin" class="flex-1 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider bg-cp-teal text-cp-navy shadow transition">
+          Iniciar Sesión
+        </button>
+        <button type="button" id="tabRegister" class="flex-1 py-2.5 rounded-xl font-black text-sm uppercase tracking-wider text-cp-muted dark:text-slate-300 transition">
+          Crear Cuenta
+        </button>
+      </div>
+
+      <div id="authError" class="hidden p-3.5 rounded-2xl bg-red-100 dark:bg-red-900/40 border border-red-300 dark:border-red-700 text-red-700 dark:text-red-200 text-sm font-bold"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-black uppercase tracking-wider text-cp-muted dark:text-slate-300 mb-1">Correo electrónico</label>
+          <input type="email" id="loginEmail" required class="cp-input" placeholder="tu@email.com" />
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase tracking-wider text-cp-muted dark:text-slate-300 mb-1">Contraseña</label>
+          <input type="password" id="loginPassword" required class="cp-input" placeholder="••••••" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-cp-teal hover:bg-cp-tealLight text-cp-navy font-black uppercase tracking-widest shadow-lg transition">
+          Entrar a mi Panel →
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-black uppercase tracking-wider text-cp-muted dark:text-slate-300 mb-1">Tu nombre</label>
+          <input type="text" id="regName" required class="cp-input" placeholder="Ej: Antonella o Morena" />
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase tracking-wider text-cp-muted dark:text-slate-300 mb-1">Correo electrónico</label>
+          <input type="email" id="regEmail" required class="cp-input" placeholder="tu@email.com" />
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase tracking-wider text-cp-muted dark:text-slate-300 mb-1">Contraseña (mínimo 6 caracteres)</label>
+          <input type="password" id="regPassword" required minlength="6" class="cp-input" placeholder="••••••" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-cp-gold hover:bg-cp-goldLight text-cp-navy font-black uppercase tracking-widest shadow-lg transition">
+          Crear Cuenta Privada →
+        </button>
+      </form>
+
+      <p class="text-xs text-center font-semibold text-cp-muted dark:text-slate-400">
+        🔒 Tus apps son privadas: solo las ves vos en tu cuenta o quien tenga tu enlace secreto.
+      </p>
+    </div>
+
+    <!-- DASHBOARD + GENERATOR (WHEN LOGGED IN) -->
+    <div id="dashboardSection" class="hidden space-y-10">
+
+      <!-- User Bar -->
+      <div class="bg-cp-navy text-white rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-xl border border-cp-teal/30">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-cp-teal text-cp-navy font-black text-xl flex items-center justify-center">
+            👤
+          </div>
+          <div>
+            <p class="text-xs font-black uppercase tracking-widest text-cp-gold">Sesión Privada Activa</p>
+            <h3 class="text-xl font-black" id="userGreeting">Hola</h3>
+            <p class="text-xs text-slate-300 font-medium" id="userEmailDisplay"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="btnNewApp" class="px-5 py-2.5 rounded-full bg-cp-gold hover:bg-cp-goldLight text-cp-navy font-black text-xs sm:text-sm uppercase tracking-wider shadow transition">
+            + Nueva App
+          </button>
+          <button type="button" id="btnLogout" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-red-500/80 text-white font-bold text-xs sm:text-sm transition">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- MY PRIVATE APPS LIST -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-2xl text-cp-navy dark:text-white flex items-center gap-2">
+            <span>🔐 MIS APPS PRIVADAS</span>
+            <span id="appsCountBadge" class="text-sm px-3 py-0.5 rounded-full bg-cp-teal text-cp-navy font-black">0</span>
+          </h3>
+        </div>
+        <div id="myAppsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- APP BUILDER FORM + LIVE PREVIEW -->
+      <div id="builderBox" class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- FORM (7 cols) -->
+        <form id="appBuilderForm" class="lg:col-span-7 bg-white dark:bg-cp-navyDark rounded-3xl border-2 border-slate-200 dark:border-slate-700 shadow-xl p-6 sm:p-8 space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+            <div>
+              <span class="text-xs font-black uppercase tracking-widest text-cp-teal" id="builderModeBadge">Nueva Aplicación</span>
+              <h3 class="text-2xl font-black text-cp-navy dark:text-white" id="builderHeading">Personalizá tu App para Abuelos</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnLoadSample" class="px-3.5 py-1.5 rounded-full bg-cp-gold/25 hover:bg-cp-gold text-cp-navy dark:text-cp-gold dark:hover:text-cp-navy text-xs font-extrabold transition">
+                🎲 Cargar ejemplo listo
+              </button>
+              <button type="button" id="btnClearForm" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-extrabold transition">
+                🧹 Vaciar campos
+              </button>
+              <button type="button" id="btnCancelEdit" class="hidden px-4 py-1.5 rounded-full bg-slate-200 dark:bg-slate-700 text-xs font-extrabold">
+                Cancelar edición
+              </button>
+            </div>
+          </div>
+
+          <input type="hidden" id="editAppId" value="" />
+
+          <!-- 1. PERFIL Y ESTILO -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-black uppercase tracking-widest text-cp-teal flex items-center gap-2">
+              <span>1.</span> Datos del Abuelo/a, Tema y Privacidad
+            </h4>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Nombre del Abuelo/a *</label>
+                <input type="text" id="fNombre" required class="cp-input" placeholder="Ej: Abuela Rosa" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Su teléfono propio</label>
+                <input type="tel" id="fTelefono" class="cp-input" placeholder="Ej: 351 493-2651" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Dirección web de la App (enlace público)</label>
+              <div class="flex items-center rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-cp-navy overflow-hidden focus-within:border-cp-teal">
+                <span id="slugDomainPrefix" class="px-3 py-2.5 text-xs font-mono font-bold text-cp-muted dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border-r border-slate-300 dark:border-slate-600 whitespace-nowrap">https://.../</span>
+                <input type="text" id="fSlug" class="w-full px-3 py-2.5 bg-transparent font-mono text-sm font-bold text-cp-navy dark:text-cp-tealLight outline-none" placeholder="app-abuela-rosa" />
+              </div>
+              <p class="text-[11px] font-semibold text-cp-muted dark:text-slate-400 mt-1">
+                Se genera automáticamente con el nombre, o podés personalizarla como quieras (solo letras minúsculas, números y guiones).
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Estilo visual de la App</label>
+                <select id="fTheme" class="cp-input">
+                  <option value="eda-turquesa">Turquesa Accesible (estilo App Eda)</option>
+                  <option value="luisa-pastel">Pastel Celeste/Lavanda (estilo App Luisa)</option>
+                  <option value="coolest-teal">Coolest Projects Argentina</option>
+                  <option value="alto-contraste">Alto Contraste Nocturno (Amarillo/Azul)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Foto del Abuelo/a (opcional)</label>
+                <div class="flex items-center gap-2">
+                  <input type="file" id="fFotoFile" accept="image/*" class="text-xs font-semibold file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-cp-teal/15 file:text-cp-tealDark file:font-extrabold cursor-pointer w-full" />
+                  <button type="button" id="clearMainPhoto" class="hidden text-xs px-2 py-1 rounded-lg bg-red-100 text-red-700 font-bold">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-cp-navy border border-slate-200 dark:border-slate-700 cursor-pointer">
+                <input type="checkbox" id="fMostrarReloj" checked class="w-5 h-5 accent-[#08A4A2]" />
+                <span class="text-xs font-bold">Mostrar reloj grande y fecha</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/50 cursor-pointer">
+                <input type="checkbox" id="fOwnerOnly" class="w-5 h-5 accent-[#08A4A2]" />
+                <span class="text-xs font-bold">Solo visible para mi cuenta (no por enlace)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. CONTACTOS FAMILIARES -->
+          <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-black uppercase tracking-widest text-cp-teal flex items-center gap-2">
+                <span>2.</span> Mi Familia (Hijos, Hermanos, Cercanos)
+              </h4>
+              <button type="button" id="btnAddContact" class="px-3.5 py-1.5 rounded-full bg-cp-teal/15 hover:bg-cp-teal text-cp-tealDark hover:text-cp-navy font-black text-xs uppercase tracking-wider transition">
+                + Agregar familiar
+              </button>
+            </div>
+            <div id="contactsFormList" class="space-y-3"></div>
+          </div>
+
+          <!-- 3. SALUD Y EMERGENCIAS -->
+          <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-700">
+            <h4 class="text-sm font-black uppercase tracking-widest text-cp-coral flex items-center gap-2">
+              <span>3.</span> Salud y Emergencias
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🚑 Emergencias (nombre)</label>
+                <input type="text" id="fEmerNombre" class="cp-input" placeholder="Ej: Ambulancia 107 / Vital" value="Ambulancia / Emergencias" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Teléfono Emergencias</label>
+                <input type="tel" id="fEmerTel" class="cp-input" placeholder="Ej: 107" value="107" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🏥 Clínica u Hospital</label>
+                <input type="text" id="fClinicaNombre" class="cp-input" placeholder="Ej: Hospital Italiano" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Teléfono Clínica</label>
+                <input type="tel" id="fClinicaTel" class="cp-input" placeholder="Ej: 351 410-6509" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🩺 Médico/a de cabecera</label>
+                <input type="text" id="fMedicoNombre" class="cp-input" placeholder="Ej: Dra. Andrea Luna" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">Teléfono Médico/a</label>
+                <input type="tel" id="fMedicoTel" class="cp-input" placeholder="Ej: 351 706-6091" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. CARNET DE OBRA SOCIAL -->
+          <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-700">
+            <h4 class="text-sm font-black uppercase tracking-widest text-cp-teal flex items-center gap-2">
+              <span>4.</span> Carnet de Obra Social y Datos Médicos
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🏛️ Obra Social / Prepaga</label>
+                <input type="text" id="fObraSocial" class="cp-input" placeholder="Ej: PAMI / OSDE / APROSS" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🔢 N° de Carnet / Afiliado</label>
+                <input type="text" id="fNumeroCarnet" class="cp-input" placeholder="Ej: 15048923100-01" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🪪 DNI</label>
+                <input type="text" id="fDni" class="cp-input" placeholder="Ej: 12.345.678" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">🩸 Tipo de Sangre</label>
+                <select id="fSangre" class="cp-input">
+                  <option value="">Seleccionar...</option>
+                  <option value="A Positivo (A+)">A Positivo (A+)</option>
+                  <option value="A Negativo (A-)">A Negativo (A-)</option>
+                  <option value="B Positivo (B+)">B Positivo (B+)</option>
+                  <option value="B Negativo (B-)">B Negativo (B-)</option>
+                  <option value="AB Positivo (AB+)">AB Positivo (AB+)</option>
+                  <option value="AB Negativo (AB-)">AB Negativo (AB-)</option>
+                  <option value="O Positivo (O+)">O Positivo (O+)</option>
+                  <option value="O Negativo (O-)">O Negativo (O-)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">⚠️ Alergias</label>
+              <input type="text" id="fAlergias" class="cp-input" placeholder="Ej: Penicilina / Ninguna conocida" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">💊 Medicamentos que toma</label>
+              <textarea id="fMedicamentos" rows="2" class="cp-input" placeholder="Ej: Enalapril 10mg (mañana), Metformina 850mg (almuerzo y cena)"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cp-muted dark:text-slate-300 mb-1">📋 Información médica adicional</label>
+              <textarea id="fInfoMedica" rows="2" class="cp-input" placeholder="Ej: Hipertensión controlada, diabetes tipo 2"></textarea>
+            </div>
+          </div>
+
+          <div id="builderStatus" class="hidden p-3.5 rounded-2xl text-sm font-bold"></div>
+
+          <button type="submit" id="btnSaveApp" class="w-full py-4 rounded-full bg-cp-teal hover:bg-cp-tealLight text-cp-navy font-black text-base uppercase tracking-widest shadow-xl transition">
+            ✨ Crear App y Generar Enlace
+          </button>
+        </form>
+
+        <!-- STICKY LIVE PHONE PREVIEW (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col items-center space-y-3">
+          <span class="px-3.5 py-1 rounded-full bg-cp-navy text-cp-gold text-xs font-black uppercase tracking-widest">
+            Vista Previa en Vivo
+          </span>
+          <div class="phone-frame w-full max-w-[340px] h-[640px] flex flex-col overflow-hidden">
+            <div id="livePreview" class="flex-1 overflow-y-auto text-left"></div>
+          </div>
+          <p class="text-xs font-semibold text-cp-muted dark:text-slate-400 text-center max-w-xs">
+            Así se verá la PWA en el celular del abuelo/a cuando abra el enlace.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-cp-navyDeep text-slate-300 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <img src="/assets/coolest-projects-ar-logo.svg" alt="Coolest Projects Argentina" class="h-12 w-auto" />
+        <div class="text-sm">
+          <p class="font-black text-white">App Abuelos · Coolest Projects Argentina 2026</p>
+          <p class="text-xs text-slate-400">Inspirado en los proyectos de Morena (Abuela Luisa) y Antonella (App Eda).</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider">
+        <a href="https://coolestprojects.coderdojo.ar/es-AR" target="_blank" rel="noopener noreferrer" class="hover:text-cp-gold transition">Coolest Projects AR</a>
+        <a href="https://github.com/morenA-ship-it/Abuela_Luisa" target="_blank" rel="noopener noreferrer" class="hover:text-cp-tealLight transition">Repo Abuela Luisa</a>
+        <a href="https://github.com/cocconiantonella13-dotcom/App_Eda" target="_blank" rel="noopener noreferrer" class="hover:text-cp-tealLight transition">Repo App Eda</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QR & PRIVATE LINK MODAL -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-cp-navyDark rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border-2 border-cp-teal/40">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+        <h3 class="text-xl font-black text-cp-navy dark:text-white" id="qrModalTitle">📱 Enlace de tu App y QR</h3>
+        <button type="button" id="closeQrModal" class="text-2xl font-bold text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="text-center space-y-4">
+        <div class="inline-block p-3 bg-white rounded-2xl border-2 border-slate-200 shadow-inner">
+          <img id="qrModalImg" src="" alt="Código QR de la App" class="w-48 h-48 mx-auto" />
+        </div>
+        <p class="text-xs font-semibold text-cp-muted dark:text-slate-300">
+          Escaneá este QR con el celular del abuelo/a o compartí este enlace para que cualquiera la pueda abrir e instalar en su pantalla de inicio.
+        </p>
+        <div class="flex items-center gap-2 bg-slate-100 dark:bg-cp-navy p-2 rounded-xl border border-slate-200 dark:border-slate-700">
+          <input type="text" id="qrModalUrl" readonly class="bg-transparent text-xs font-mono font-bold flex-1 min-w-0 outline-none px-1 text-cp-navy dark:text-cp-tealLight" />
+          <button type="button" id="qrCopyBtn" class="px-3 py-1.5 rounded-lg bg-cp-teal text-cp-navy font-black text-xs uppercase flex-shrink-0">Copiar</button>
+        </div>
+        <a id="qrOpenBtn" href="#" target="_blank" class="block w-full py-3 rounded-full bg-cp-gold hover:bg-cp-goldLight text-cp-navy font-black text-sm uppercase tracking-wider">
+          Abrir App ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full space-y-3 text-center">
+      <div class="flex justify-end">
+        <button type="button" id="closeLightbox" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-black text-sm">✕ Cerrar</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Captura ampliada" class="w-full max-h-[80vh] object-contain rounded-3xl border-4 border-white/20 shadow-2xl mx-auto" />
+      <p id="lightboxCaption" class="text-sm font-bold text-slate-200"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
